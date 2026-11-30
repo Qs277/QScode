@@ -1,0 +1,28 @@
+# 构建产物
+dist/
+node_modules/
+
+# 本地运行时与模型（体积大，不入库）
+models/
+ollama/
+runtime/
+profile/
+autonomy/
+workspace/
+workspace_test/
+gtp_logs/
+
+# 本地配置（可能包含 API Key）
+providers.json
+providers.json.bak
+workspace_dir.txt
+models_dir.txt
+
+# 日志与临时文件
+*.log
+*.err
+*.out
+_err.txt
+_out.txt
+_pull.*
+_serve.*
