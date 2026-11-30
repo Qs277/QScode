@@ -25,6 +25,12 @@ foreach ($pattern in @('*.bat', '*.vbs', '*.ico', 'README.md')) {
 }
 if (-not (Get-ChildItem $Dist -Filter '*.bat')) { throw 'launcher missing' }
 
+# 精简非 NVIDIA 运行库，减小发布包体积（AMD / ROCm 用户可自行从 ollama 官方包补全）
+foreach ($lib in @('rocm_v7_1', 'cuda_v13')) {
+    $p = Join-Path $Dist "ollama\lib\ollama\$lib"
+    if (Test-Path $p) { Remove-Item $p -Recurse -Force }
+}
+
 if (Test-Path $Zip) { Remove-Item $Zip -Force }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [System.IO.Compression.ZipFile]::CreateFromDirectory(

@@ -40,6 +40,8 @@
 包里已内置 Node 运行时和 Ollama，首启动会自动拉起 Ollama（`127.0.0.1:11530`）并打开界面。
 
 > 模型不随包提供。打开后到「模型广场」下载一个（例如 `qwen3:4b`，约 2.5 GB），或在「API 接入」里填云端供应商。
+>
+> 便携包内置 CPU / CUDA 12 / Vulkan 运行库；AMD ROCm 与 CUDA 13 未打包，需要时可从 [Ollama 官方发布页](https://github.com/ollama/ollama/releases) 下载后放进 `ollama\lib\ollama\`。
 
 ### 方式二：源码启动（自动补齐运行时）
 
