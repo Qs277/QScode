@@ -22,5 +22,7 @@ foreach ($item in $Items) {
 }
 
 if (Test-Path $Zip) { Remove-Item $Zip -Force }
-Compress-Archive -Path (Join-Path $Dist '*') -DestinationPath $Zip -CompressionLevel Optimal
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[System.IO.Compression.ZipFile]::CreateFromDirectory(
+    $Dist, $Zip, [System.IO.Compression.CompressionLevel]::Fastest, $false)
 Write-Host "[完成] $Zip"
