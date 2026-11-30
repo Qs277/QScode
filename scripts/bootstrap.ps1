@@ -1,4 +1,4 @@
-# 首次运行 / CI 用：把 Node 运行时和 Ollama 下载到本仓库目录，解压后即可离线使用。
+﻿# 首次运行 / CI 用：把 Node 运行时和 Ollama 下载到本仓库目录，解压后即可离线使用。
 $ErrorActionPreference = 'Stop'
 
 $Root = Split-Path -Parent $PSScriptRoot

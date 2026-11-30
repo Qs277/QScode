@@ -1,4 +1,4 @@
-# 组装 Windows 便携包：runtime + ollama + web + 启动脚本 -> dist\QScode-win64.zip
+﻿# 组装 Windows 便携包：runtime + ollama + web + 启动脚本 -> dist\QScode-win64.zip
 param([switch]$SkipDownload)
 
 $ErrorActionPreference = 'Stop'
@@ -11,7 +11,7 @@ $Zip = Join-Path $Root 'dist\QScode-win64.zip'
 if (Test-Path $Dist) { Remove-Item $Dist -Recurse -Force }
 New-Item -ItemType Directory -Force $Dist | Out-Null
 
-$Items = @('web', 'scripts', 'runtime', 'ollama', 'docs', '启动.bat', '启动.vbs', 'qscode.ico', 'README.md')
+$Items = @('web', 'scripts', 'runtime', 'ollama', 'docs')
 foreach ($item in $Items) {
     $src = Join-Path $Root $item
     if (Test-Path $src) {
@@ -20,6 +20,10 @@ foreach ($item in $Items) {
         Write-Warning "缺少 $item，已跳过"
     }
 }
+foreach ($pattern in @('*.bat', '*.vbs', '*.ico', 'README.md')) {
+    Get-ChildItem -Path $Root -Filter $pattern -File | Copy-Item -Destination $Dist -Force
+}
+if (-not (Get-ChildItem $Dist -Filter '*.bat')) { throw 'launcher missing' }
 
 if (Test-Path $Zip) { Remove-Item $Zip -Force }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
