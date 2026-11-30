@@ -70,9 +70,8 @@ web/
   hub.html         单文件界面
   autonomy.js      「永动」Agent 运行时（计划 / 执行 / 落盘）
 scripts/
-  bootstrap.ps1    下载 Node 运行时与 Ollama（首次运行 / CI 共用）
+  bootstrap.ps1    下载 Node 运行时与 Ollama（首次运行 / 打包共用）
   build-portable.ps1  组装 dist\QScode-win64.zip
-.github/workflows/release.yml  推送 tag 自动构建并发布便携包
 启动.bat            便携启动器（缺运行时会自动下载）
 启动.vbs            无窗口启动
 ```
@@ -83,7 +82,7 @@ scripts/
 powershell -ExecutionPolicy Bypass -File scripts\build-portable.ps1
 ```
 
-产物为 `dist\QScode-win64.zip`，内容与 Releases 中的一致。也可以推送 `v*` tag，由 GitHub Actions 自动构建并挂到 Release。
+产物为 `dist\QScode-win64.zip`，内容与 Releases 中的一致。构建完成后到 GitHub 仓库的 Releases 页面新建版本并上传该 zip 即可。
 
 ## 配置与数据
 
