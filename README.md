@@ -2,7 +2,7 @@
 
 ![QScode banner](docs/banner.jpg)
 
-**本地小参数模型聚合工作台。** 把 Ollama 本地模型和各类 OpenAI 兼容 API 收进同一个界面，支持对话、带工具的文件工作区、模型下载，以及可以长时间自主运行的「永动」Agent。
+**本地小参数模型聚合工作台。** 在 Windows 上跑你自己的模型：模型广场一键下载、本地推理、多会话对话、带工具的文件工作区，全部在一台电脑里完成，离线可用。
 
 ![platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0f766e)
 ![node](https://img.shields.io/badge/node-%E2%89%A518-2dd4bf)
@@ -16,7 +16,6 @@
 - **模型广场 / 仓库 / 下载任务**：按厂商筛选和搜索模型，一键下载、查看进度、管理本地仓库。
 - **对话**：本地模型与云端 API 统一会话，支持联网搜索、深度思考、多会话管理。
 - **工作**：给模型开一个文件工作区，开启「能力」后由模型自己规划步骤、调用工具，执行时间线可回看。
-- **永动 Agent**：给定一个长期目标，Agent 自动执行「计划 → 调用工具 → 观察 → 复盘」循环，状态落盘、可暂停续跑。
 - **API 接入**：管理多个 OpenAI 兼容供应商（Base URL / Key / 模型列表），Key 只保存在本机。
 
 ## 界面
@@ -70,7 +69,6 @@ node web\server.js
 web/
   server.js        本地服务、模型代理、工具与 API 路由
   hub.html         单文件界面
-  autonomy.js      「永动」Agent 运行时（计划 / 执行 / 落盘）
 scripts/
   bootstrap.ps1    下载 Node 运行时与 Ollama（首次运行 / 打包共用）
   build-portable.ps1  组装 dist\QScode-win64.zip
@@ -93,7 +91,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build-portable.ps1
 | `providers.json` | API 供应商配置，**可能包含 Key**，已在 `.gitignore` 中排除 |
 | `models/` | 本地 Ollama 模型 |
 | `ollama/`、`runtime/` | 便携运行时，不入库 |
-| `autonomy/` | 永动任务记录、事件流与沙箱目录 |
+| `autonomy/` | 任务记录、事件流与沙箱目录 |
 | `profile/`、`workspace/` | 浏览器配置与工作区文件 |
 
 `providers.json`、`workspace_dir.txt`、日志和临时文件都不会被提交。
@@ -101,7 +99,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build-portable.ps1
 ## 安全说明
 
 - 服务只监听 `127.0.0.1`，不对局域网开放。
-- 「工作」与「永动」模式具备文件读写和命令执行能力，请只在可信环境使用，并按需设置预算与权限边界。
+- 「工作」模式具备文件读写和命令执行能力，请只在可信环境使用。
 - 云端调用直接由本机发往你填写的 Base URL，不经过 QScode 的中转。
 
 ## 常见问题
